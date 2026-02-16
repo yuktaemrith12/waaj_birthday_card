@@ -547,39 +547,47 @@
 
     // ==================== GAME 4: Ultimate Luck ====================
     function startGame4() {
-      showScreen('game4');
-      winningBox = Math.floor(Math.random() * 3);
-      document.getElementById('game4-result').classList.add('hidden');
-      
-      // Reset boxes
-      document.querySelectorAll('.mystery-box').forEach(box => {
-        box.disabled = false;
-        box.querySelector('span').textContent = '📦';
-      });
+    showScreen('game4');
 
-      document.querySelectorAll('.mystery-box').forEach(box => {
-        box.onclick = () => {
-          const selected = parseInt(box.dataset.box);
-          
-          document.querySelectorAll('.mystery-box').forEach(b => b.disabled = true);
+    // Choose ONLY ONE wrong box
+    const wrongBox = Math.floor(Math.random() * 3);
 
-          if (selected === winningBox) {
-            box.querySelector('span').textContent = '🎁';
-            box.classList.add('border-green-400', 'border-4', 'shadow-green-400/50');
-            setTimeout(() => showFinalScreen(), 1000);
-          } else {
-            box.querySelector('span').textContent = '💀';
-            // Show jumpscare
-            const jumpscare = document.getElementById('jumpscare');
-            jumpscare.classList.remove('hidden');
-            setTimeout(() => {
-              jumpscare.classList.add('hidden');
-              showFailScreen("Life continues to disappoint. Restart from Game 1.");
-            }, 1000);
-          }
-        };
-      });
-    }
+    document.getElementById('game4-result').classList.add('hidden');
+
+    // Reset boxes
+    document.querySelectorAll('.mystery-box').forEach(box => {
+      box.disabled = false;
+      box.querySelector('span').textContent = '📦';
+    });
+
+    document.querySelectorAll('.mystery-box').forEach(box => {
+      box.onclick = () => {
+        const selected = parseInt(box.dataset.box);
+
+        document.querySelectorAll('.mystery-box').forEach(b => b.disabled = true);
+
+        // ❌ ONLY ONE WRONG BOX
+        if (selected === wrongBox) {
+          box.querySelector('span').textContent = '💀';
+
+          const jumpscare = document.getElementById('jumpscare');
+          jumpscare.classList.remove('hidden');
+
+          setTimeout(() => {
+            jumpscare.classList.add('hidden');
+            showFailScreen("Imagine choosing the ONLY wrong box 💀");
+          }, 1000);
+
+        } else {
+          // ✅ Any other box wins
+          box.querySelector('span').textContent = '🎁';
+          box.classList.add('border-green-400','border-4','shadow-green-400/50');
+
+          setTimeout(() => showFinalScreen(), 1000);
+        }
+      };
+    });
+  }
 
     // ==================== FINAL SCREEN ====================
     function showFinalScreen() {
