@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Waajid's Birthday Torture</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&amp;family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Inter:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    @keyframes glitch {
+      0% { transform: translate(0); }
+      20% { transform: translate(-3px, 3px); }
+      40% { transform: translate(-3px, -3px); }
+      60% { transform: translate(3px, 3px); }
+      80% { transform: translate(3px, -3px); }
+      100% { transform: translate(0); }
+    }
+    @keyframes neonPulse {
+      0%, 100% { box-shadow: 0 0 5px #00f0ff, 0 0 10px #00f0ff, 0 0 20px #00f0ff; }
+      50% { box-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff, 0 0 40px #ff00ff; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px) rotate(-5deg); }
+      75% { transform: translateX(10px) rotate(5deg); }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-100%) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100%) rotate(720deg); opacity: 0; }
+    }
+    @keyframes sweat {
+      0%, 100% { opacity: 0; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(20px); }
+    }
+    @keyframes cardFlip {
+      0% { transform: perspective(1000px) rotateY(0deg); }
+      100% { transform: perspective(1000px) rotateY(180deg); }
+    }
+    @keyframes goldShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    @keyframes typewriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+    @keyframes jumpscare {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.5) rotate(10deg); }
+      100% { transform: scale(1); }
+    }
+    .glitch:hover { animation: glitch 0.3s infinite; }
+    .neon-btn { animation: neonPulse 2s infinite; }
+    .floating { animation: float 3s ease-in-out infinite; }
+    .shake { animation: shake 0.5s ease-in-out; }
+    .sweat-drop { animation: sweat 0.5s ease-in-out infinite; }
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .gold-text {
+      background: linear-gradient(90deg, #d4af37, #f4e4bc, #d4af37, #f4e4bc, #d4af37);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShimmer 3s linear infinite;
+    }
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      animation: confettiFall 3s linear forwards;
+    }
+    .card-container {
+      perspective: 1000px;
+    }
+    .card-inner {
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+    }
+    .card-inner.flipped {
+      transform: rotateY(180deg);
+    }
+    .card-front, .card-back {
+      backface-visibility: hidden;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+    .progress-bar {
+      background: linear-gradient(90deg, #00f0ff, #ff00ff, #00f0ff);
+      background-size: 200% 100%;
+      animation: goldShimmer 1s linear infinite;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-black text-white overflow-auto">
+  <div id="app" class="min-h-full w-full relative"><!-- Opening Screen -->
+   <div id="opening-screen" class="min-h-full w-full flex flex-col items-center justify-center p-8">
+    <div class="text-center max-w-2xl">
+     <h1 class="font-['Orbitron'] text-5xl md:text-7xl font-black mb-4 bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent floating">Happy Birthday</h1>
+     <h2 id="recipient-display" class="font-['Orbitron'] text-4xl md:text-6xl font-bold text-cyan-400 mb-8 glitch">Waajid</h2>
+     <div class="glass rounded-2xl p-8 mb-8">
+      <p class="font-['Inter'] text-xl md:text-2xl text-gray-300 mb-4">Your gift is ready.</p>
+      <p class="font-['Inter'] text-lg md:text-xl text-purple-400 font-semibold">Unfortunately… you must earn it.</p>
+     </div><button id="start-btn" class="neon-btn font-['Orbitron'] text-xl md:text-2xl font-bold px-12 py-4 rounded-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 transition-all duration-300 transform hover:scale-105"> Start Suffering </button>
+    </div>
+    <div class="absolute bottom-8 text-gray-500 text-sm">
+     💀 4 Games of Pain Await 💀
+    </div>
+   </div><!-- Game 1: Rage Click -->
+   <div id="game1-screen" class="hidden min-h-full w-full flex flex-col items-center justify-center p-8 relative overflow-hidden">
+    <div class="text-center mb-8 z-10">
+     <div class="glass rounded-xl px-6 py-2 mb-4 inline-block"><span class="text-cyan-400 font-['Orbitron'] text-sm">GAME 1 / 4</span>
+     </div>
+     <h2 class="font-['Orbitron'] text-3xl md:text-4xl font-bold text-white mb-4">🎯 RAGE CLICK</h2>
+     <p class="font-['Inter'] text-lg text-gray-400 mb-4">Catch the button. If you can.</p>
+     <div class="flex gap-8 justify-center">
+      <div class="glass rounded-xl px-6 py-3"><span class="text-gray-400">Clicks: </span> <span id="game1-clicks" class="text-cyan-400 font-bold text-2xl">0</span> <span class="text-gray-400"> / 10</span>
+      </div>
+      <div class="glass rounded-xl px-6 py-3"><span class="text-gray-400">Time: </span> <span id="game1-timer" class="text-pink-400 font-bold text-2xl">8.0</span> <span class="text-gray-400">s</span>
+      </div>
+     </div>
+    </div>
+    <div id="game1-area" class="relative w-full max-w-3xl h-96 glass rounded-2xl overflow-hidden"><button id="catch-btn" class="absolute px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-500 rounded-lg font-['Orbitron'] font-bold text-lg shadow-lg shadow-green-500/50 transition-all duration-100 hover:scale-110" style="top: 50%; left: 50%; transform: translate(-50%, -50%);"> CATCH ME! 🏃 </button>
+    </div>
+    <div id="game1-result" class="hidden mt-8 text-center"></div>
+   </div><!-- Game 2: Memory Torture -->
+   <div id="game2-screen" class="hidden min-h-full w-full flex flex-col items-center justify-center p-8">
+    <div class="text-center mb-8">
+     <div class="glass rounded-xl px-6 py-2 mb-4 inline-block"><span class="text-cyan-400 font-['Orbitron'] text-sm">GAME 2 / 4</span>
+     </div>
+     <h2 class="font-['Orbitron'] text-3xl md:text-4xl font-bold text-white mb-4">🧠 MEMORY TORTURE</h2>
+     <p id="game2-instruction" class="font-['Inter'] text-lg text-gray-400 mb-4">Memorize these objects in order!</p>
+     <div id="game2-timer-display" class="glass rounded-xl px-6 py-3 inline-block"><span class="text-gray-400">Time: </span> <span id="game2-timer" class="text-pink-400 font-bold text-2xl">3</span> <span class="text-gray-400">s</span>
+     </div>
+    </div>
+    <div id="game2-display" class="grid grid-cols-3 gap-4 mb-8"><!-- Objects will be shown here -->
+    </div>
+    <div id="game2-selection" class="hidden">
+     <p class="text-gray-400 mb-4 font-['Inter']">Select in the correct order:</p>
+     <div id="game2-options" class="grid grid-cols-3 gap-4 mb-4"><!-- Clickable options -->
+     </div>
+     <div class="glass rounded-xl p-4 mb-4"><span class="text-gray-400">Your order: </span> <span id="game2-selected" class="text-cyan-400 font-bold"></span>
+     </div><button id="game2-submit" class="px-8 py-3 bg-gradient-to-r from-purple-600 to-pink-600 rounded-lg font-['Orbitron'] font-bold disabled:opacity-50 disabled:cursor-not-allowed"> Submit Answer </button>
+    </div>
+    <div id="game2-result" class="hidden mt-8 text-center"></div>
+   </div><!-- Game 3: Spam Click Fitness -->
+   <div id="game3-screen" class="hidden min-h-full w-full flex flex-col items-center justify-center p-8">
+    <div class="text-center mb-8">
+     <div class="glass rounded-xl px-6 py-2 mb-4 inline-block"><span class="text-cyan-400 font-['Orbitron'] text-sm">GAME 3 / 4</span>
+     </div>
+     <h2 class="font-['Orbitron'] text-3xl md:text-4xl font-bold text-white mb-4">💪 SPAM CLICK FITNESS TEST</h2>
+     <p class="font-['Inter'] text-lg text-gray-400 mb-4">Click 100 times in 20 seconds!</p>
+     <div class="flex gap-8 justify-center mb-4">
+      <div class="glass rounded-xl px-6 py-3"><span class="text-gray-400">Clicks: </span> <span id="game3-clicks" class="text-cyan-400 font-bold text-2xl">0</span> <span class="text-gray-400"> / 100</span>
+      </div>
+      <div class="glass rounded-xl px-6 py-3"><span class="text-gray-400">Time: </span> <span id="game3-timer" class="text-pink-400 font-bold text-2xl">20.0</span> <span class="text-gray-400">s</span>
+      </div>
+     </div>
+     <div class="w-full max-w-md h-4 bg-gray-800 rounded-full overflow-hidden">
+      <div id="game3-progress" class="h-full progress-bar transition-all duration-100" style="width: 0%"></div>
+     </div>
+    </div>
+    <div class="relative"><button id="spam-btn" class="relative w-48 h-48 rounded-full bg-gradient-to-br from-red-500 via-orange-500 to-yellow-500 font-['Orbitron'] font-black text-2xl shadow-2xl shadow-orange-500/50 transform transition-transform active:scale-95 hover:shadow-orange-500/70"> <span class="relative z-10">CLICK!</span>
+      <div class="absolute inset-0 rounded-full bg-gradient-to-br from-red-400 via-orange-400 to-yellow-400 opacity-0 hover:opacity-100 transition-opacity"></div></button>
+     <div id="sweat-effects" class="hidden"><span class="absolute -top-4 left-1/2 text-3xl sweat-drop" style="animation-delay: 0s;">💦</span> <span class="absolute -top-2 left-1/4 text-2xl sweat-drop" style="animation-delay: 0.2s;">💦</span> <span class="absolute -top-2 right-1/4 text-2xl sweat-drop" style="animation-delay: 0.4s;">💦</span>
+     </div>
+    </div>
+    <div id="game3-result" class="hidden mt-8 text-center"></div>
+   </div><!-- Game 4: Ultimate Luck -->
+   <div id="game4-screen" class="hidden min-h-full w-full flex flex-col items-center justify-center p-8">
+    <div class="text-center mb-8">
+     <div class="glass rounded-xl px-6 py-2 mb-4 inline-block"><span class="text-cyan-400 font-['Orbitron'] text-sm">GAME 4 / 4</span>
+     </div>
+     <h2 class="font-['Orbitron'] text-3xl md:text-4xl font-bold text-white mb-4">🎰 ULTIMATE LUCK GAME</h2>
+     <p class="font-['Inter'] text-lg text-gray-400 mb-8">One box contains your gift. Choose wisely... or suffer.</p>
+    </div>
+    <div id="mystery-boxes" class="flex gap-8 mb-8"><button class="mystery-box w-32 h-40 md:w-40 md:h-48 glass rounded-2xl flex flex-col items-center justify-center hover:border-cyan-400 hover:border-2 transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-cyan-400/30" data-box="0"> <span class="text-6xl mb-2">📦</span> <span class="font-['Orbitron'] text-sm text-gray-400">Box 1</span> </button> <button class="mystery-box w-32 h-40 md:w-40 md:h-48 glass rounded-2xl flex flex-col items-center justify-center hover:border-purple-400 hover:border-2 transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-purple-400/30" data-box="1"> <span class="text-6xl mb-2">📦</span> <span class="font-['Orbitron'] text-sm text-gray-400">Box 2</span> </button> <button class="mystery-box w-32 h-40 md:w-40 md:h-48 glass rounded-2xl flex flex-col items-center justify-center hover:border-pink-400 hover:border-2 transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-pink-400/30" data-box="2"> <span class="text-6xl mb-2">📦</span> <span class="font-['Orbitron'] text-sm text-gray-400">Box 3</span> </button>
+    </div>
+    <div id="game4-result" class="hidden mt-8 text-center"></div>
+    <div id="jumpscare" class="hidden fixed inset-0 bg-black z-50 flex items-center justify-center">
+     <div class="text-center" style="animation: jumpscare 0.5s ease-out;"><span class="text-9xl">💀</span>
+      <p class="font-['Orbitron'] text-4xl text-red-500 mt-4">WRONG!</p>
+     </div>
+    </div>
+   </div><!-- Final Reward Screen -->
+   <div id="final-screen" class="hidden min-h-full w-full flex flex-col items-center justify-center p-8" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0f23 100%);">
+    <div id="confetti-container" class="fixed inset-0 pointer-events-none overflow-hidden z-10"></div>
+    <div id="pre-card" class="text-center z-20">
+     <h2 class="font-['Playfair_Display'] text-4xl md:text-5xl font-bold gold-text mb-8">You suffered enough.</h2>
+     <p class="font-['Playfair_Display'] text-xl md:text-2xl text-gray-300 italic mb-12">Here is your birthday gift.</p><button id="reveal-gift-btn" class="px-12 py-4 rounded-full font-['Playfair_Display'] text-xl font-bold transition-all duration-300 transform hover:scale-105" style="background: linear-gradient(90deg, #d4af37, #f4e4bc, #d4af37); color: #1a1a2e;"> ✨ Reveal Your Gift ✨ </button>
+    </div>
+    <div id="card-section" class="hidden z-20 w-full max-w-2xl">
+     <div class="card-container w-full" style="height: 600px;">
+      <div id="birthday-card" class="card-inner w-full h-full cursor-pointer"><!-- Front of card -->
+       <div class="card-front w-full h-full rounded-3xl flex flex-col items-center justify-center p-8" style="background: linear-gradient(135deg, #f4e4bc 0%, #d4af37 50%, #f4e4bc 100%);">
+        <div class="text-center"><span class="text-8xl mb-6 block">🎂</span>
+         <h3 class="font-['Playfair_Display'] text-4xl font-bold text-gray-900 mb-4">Happy Birthday!</h3>
+         <p id="card-recipient" class="font-['Playfair_Display'] text-3xl italic text-gray-800 mb-8">Waajid</p>
+         <p class="font-['Inter'] text-gray-600 text-sm">Click to open →</p>
+        </div>
+       </div><!-- Back of card (message) -->
+       <div class="card-back w-full h-full rounded-3xl p-8 overflow-auto" style="background: linear-gradient(135deg, #fffef9 0%, #f4e4bc 100%);">
+        <div class="text-left">
+         <p class="font-['Inter'] text-gray-800 text-lg leading-relaxed mb-4">Well hello there, fucker 😌</p>
+         <p class="font-['Inter'] text-gray-800 text-lg leading-relaxed mb-4">Happy Birthday to the darkest man I've ever had as a friend.</p>
+         <p class="font-['Inter'] text-gray-800 text-lg leading-relaxed mb-4">I'm still surprised at how I had to downgrade my standards for you… yet somehow we still talk like we're best friends.</p>
+         <p class="font-['Inter'] text-gray-800 text-lg leading-relaxed mb-4">Today is the day we celebrate the ageing of a whale himself — a very dark whale who has been a true friend to me and has always cared for me at my lowest.</p>
+         <p class="font-['Inter'] text-gray-800 text-lg leading-relaxed mb-4">A whale who wants to mate with my own mate but still somehow manages not to get too much on my nerves. 🐳</p>
+         <p class="font-['Inter'] text-gray-800 text-lg leading-relaxed mb-4">On a slightly serious note… it's your day today.</p>
+         <p class="font-['Inter'] text-gray-800 text-lg leading-relaxed mb-4">I'm a bit broke this year, but I'll catch up next year… hopefully, if we're still friends.</p>
+         <p class="font-['Inter'] text-gray-800 text-lg leading-relaxed mb-4">Stop overthinking so much this year and try to think your own thoughts.<br><span class="italic text-gray-600">(That was "La minute conseil de Yukta.")</span></p>
+         <p class="font-['Inter'] text-gray-800 text-lg leading-relaxed mb-4">On the other hand, I hope that by the time you get a woman pregnant, you still have at least one strand of hair left. 💀</p>
+         <p class="font-['Inter'] text-gray-800 text-xl font-bold mb-6">On that note…<br><span class="text-2xl">HAPPY BIRTHDAYYYYY, FUCK FACE 🎉</span></p>
+         <div class="text-right mt-8 border-t border-gray-300 pt-4">
+          <p id="card-signature" class="font-['Playfair_Display'] text-xl italic text-gray-700">— Yukta</p>
+          <p class="font-['Inter'] text-sm text-gray-500">(the only friend you have)</p>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+     <p class="text-center text-gray-400 mt-4 font-['Inter'] text-sm">Click the card to flip</p>
+    </div>
+   </div><!-- Failure/Restart Screen -->
+   <div id="fail-screen" class="hidden fixed inset-0 bg-black/95 z-40 flex flex-col items-center justify-center p-8">
+    <div class="text-center"><span class="text-8xl mb-6 block shake">😭</span>
+     <h2 class="font-['Orbitron'] text-3xl md:text-4xl font-bold text-red-500 mb-4">FAILURE</h2>
+     <p id="fail-message" class="font-['Inter'] text-xl text-gray-400 mb-8">You failed. Back to the beginning.</p><button id="restart-btn" class="px-8 py-4 bg-gradient-to-r from-red-600 to-orange-600 rounded-full font-['Orbitron'] font-bold text-lg hover:from-red-500 hover:to-orange-500 transition-all duration-300"> Restart from Game 1 💀 </button>
+    </div>
+   </div><!-- Win transition screen -->
+   <div id="win-screen" class="hidden fixed inset-0 bg-black/90 z-30 flex flex-col items-center justify-center p-8">
+    <div class="text-center"><span class="text-6xl mb-4 block">✅</span>
+     <p id="win-message" class="font-['Inter'] text-xl text-cyan-400 mb-2">You passed!</p>
+     <p id="roast-message" class="font-['Inter'] text-lg text-purple-400 italic mb-8 max-w-md"><!-- Roast appears here --></p><button id="next-game-btn" class="px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 rounded-full font-['Orbitron'] font-bold text-lg hover:from-green-500 hover:to-emerald-500 transition-all duration-300"> Next Challenge → </button>
+    </div>
+   </div>
+  </div>
+  <script>
+    // Config and State
+    const defaultConfig = {
+      recipient_name: 'Waajid',
+      sender_name: 'Yukta'
+    };
+
+    let config = { ...defaultConfig };
+    let currentGame = 0;
+    let gameTimers = [];
+
+    // Game 1 state
+    let game1Clicks = 0;
+    let game1Time = 8.0;
+    let game1Active = false;
+
+    // Game 2 state
+    const memoryObjects = ['🍕', '🎸', '🚀', '🎮', '🌮', '🎲', '🏀', '🎭', '🦄', '🌈'];
+    let game2Sequence = [];
+    let game2Selected = [];
+
+    // Game 3 state
+    let game3Clicks = 0;
+    let game3Time = 20.0;
+    let game3Active = false;
+
+    // Game 4 state
+    let winningBox = Math.floor(Math.random() * 3);
+
+    // DOM Elements
+    const screens = {
+      opening: document.getElementById('opening-screen'),
+      game1: document.getElementById('game1-screen'),
+      game2: document.getElementById('game2-screen'),
+      game3: document.getElementById('game3-screen'),
+      game4: document.getElementById('game4-screen'),
+      final: document.getElementById('final-screen'),
+      fail: document.getElementById('fail-screen'),
+      win: document.getElementById('win-screen')
+    };
+
+    // Initialize Element SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+          updateUIWithConfig();
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['recipient_name', cfg.recipient_name || defaultConfig.recipient_name],
+          ['sender_name', cfg.sender_name || defaultConfig.sender_name]
+        ])
+      });
+    }
+
+    function updateUIWithConfig() {
+      document.getElementById('recipient-display').textContent = config.recipient_name;
+      document.getElementById('card-recipient').textContent = config.recipient_name;
+      document.getElementById('card-signature').textContent = `— ${config.sender_name}`;
+    }
+
+    // Screen management
+    function showScreen(screenName) {
+      Object.values(screens).forEach(s => s.classList.add('hidden'));
+      if (screens[screenName]) {
+        screens[screenName].classList.remove('hidden');
+      }
+    }
+
+    function showFailScreen(message) {
+      document.getElementById('fail-message').textContent = message;
+      screens.fail.classList.remove('hidden');
+    }
+
+    function showWinScreen(roast, nextCallback) {
+      document.getElementById('roast-message').textContent = roast;
+      screens.win.classList.remove('hidden');
+      document.getElementById('next-game-btn').onclick = () => {
+        screens.win.classList.add('hidden');
+        nextCallback();
+      };
+    }
+
+    function clearAllTimers() {
+      gameTimers.forEach(t => clearInterval(t));
+      gameTimers = [];
+    }
+
+    function restartGame() {
+      clearAllTimers();
+      currentGame = 0;
+      game1Clicks = 0;
+      game1Time = 8.0;
+      game3Clicks = 0;
+      game3Time = 20.0;
+      game2Selected = [];
+      winningBox = Math.floor(Math.random() * 3);
+      screens.fail.classList.add('hidden');
+      showScreen('opening');
+    }
+
+    // ==================== GAME 1: Rage Click ====================
+    function startGame1() {
+      showScreen('game1');
+      game1Clicks = 0;
+      game1Time = 15.0;
+      game1Active = true;
+      document.getElementById('game1-clicks').textContent = '0';
+      document.getElementById('game1-timer').textContent = '15.0';
+      document.getElementById('game1-result').classList.add('hidden');
+
+      const catchBtn = document.getElementById('catch-btn');
+      const area = document.getElementById('game1-area');
+
+      function moveButton() {
+        if (!game1Active) return;
+        const maxX = area.offsetWidth - catchBtn.offsetWidth - 20;
+        const maxY = area.offsetHeight - catchBtn.offsetHeight - 20;
+        const x = Math.random() * maxX + 10;
+        const y = Math.random() * maxY + 10;
+        catchBtn.style.left = x + 'px';
+        catchBtn.style.top = y + 'px';
+        catchBtn.style.transform = 'none';
+      }
+
+      catchBtn.onclick = () => {
+        if (!game1Active) return;
+        game1Clicks++;
+        document.getElementById('game1-clicks').textContent = game1Clicks;
+        moveButton();
+        if (game1Clicks >= 10) {
+          game1Active = false;
+          clearAllTimers();
+          showWinScreen(
+            "Impressive. Still slower than your hairline retreat though.",
+            startGame2
+          );
+        }
+      };
+
+      moveButton();
+      const moveInterval = setInterval(moveButton, 600);
+      gameTimers.push(moveInterval);
+
+      const timerInterval = setInterval(() => {
+        if (!game1Active) return;
+        game1Time -= 0.1;
+        document.getElementById('game1-timer').textContent = game1Time.toFixed(1);
+        if (game1Time <= 0) {
+          game1Active = false;
+          clearAllTimers();
+          showFailScreen("Reflexes of a retired uncle. Restart.");
+        }
+      }, 100);
+      gameTimers.push(timerInterval);
+    }
+
+    // ==================== GAME 2: Memory Torture ====================
+    function startGame2() {
+      showScreen('game2');
+      game2Selected = [];
+      document.getElementById('game2-selected').textContent = '';
+      document.getElementById('game2-result').classList.add('hidden');
+      document.getElementById('game2-selection').classList.add('hidden');
+      document.getElementById('game2-instruction').textContent = 'Memorize these objects in order!';
+      document.getElementById('game2-timer-display').classList.remove('hidden');
+
+      // Generate random sequence
+      const shuffled = [...memoryObjects].sort(() => Math.random() - 0.5);
+      game2Sequence = shuffled.slice(0, 6);
+
+      // Show objects
+      const display = document.getElementById('game2-display');
+      display.innerHTML = game2Sequence.map((obj, i) => `
+        <div class="glass rounded-xl w-24 h-24 flex items-center justify-center text-5xl">
+          ${obj}
+        </div>
+      `).join('');
+      display.classList.remove('hidden');
+
+      // Countdown
+      let countdown = 5;
+      document.getElementById('game2-timer').textContent = countdown;
+      
+      const countdownInterval = setInterval(() => {
+        countdown--;
+        document.getElementById('game2-timer').textContent = countdown;
+        if (countdown <= 0) {
+          clearInterval(countdownInterval);
+          showGame2Selection();
+        }
+      }, 1000);
+      gameTimers.push(countdownInterval);
+    }
+
+    function showGame2Selection() {
+      document.getElementById('game2-display').classList.add('hidden');
+      document.getElementById('game2-timer-display').classList.add('hidden');
+      document.getElementById('game2-instruction').textContent = 'Select in the correct order!';
+      document.getElementById('game2-selection').classList.remove('hidden');
+
+      // Shuffle for options
+      const shuffledOptions = [...game2Sequence].sort(() => Math.random() - 0.5);
+      const optionsDiv = document.getElementById('game2-options');
+      optionsDiv.innerHTML = shuffledOptions.map((obj, i) => `
+        <button class="game2-option glass rounded-xl w-24 h-24 flex items-center justify-center text-5xl hover:border-cyan-400 hover:border-2 transition-all" data-obj="${obj}">
+          ${obj}
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.game2-option').forEach(btn => {
+        btn.onclick = () => {
+          const obj = btn.dataset.obj;
+          if (!game2Selected.includes(obj)) {
+            game2Selected.push(obj);
+            btn.classList.add('bg-cyan-900/50', 'border-cyan-400', 'border-2');
+            btn.disabled = true;
+            document.getElementById('game2-selected').textContent = game2Selected.join(' ');
+          }
+        };
+      });
+
+      document.getElementById('game2-submit').onclick = checkGame2Answer;
+    }
+
+    function checkGame2Answer() {
+      const isCorrect = game2Selected.length === game2Sequence.length &&
+        game2Selected.every((obj, i) => obj === game2Sequence[i]);
+
+      if (isCorrect) {
+        showWinScreen(
+          "You remembered that? Shame you can't remember good fashion choices.",
+          startGame3
+        );
+      } else {
+        showFailScreen("Memory worse than your life decisions. Restart.");
+      }
+    }
+
+    // ==================== GAME 3: Spam Click Fitness ====================
+    function startGame3() {
+      showScreen('game3');
+      game3Clicks = 0;
+      game3Time = 20.0;
+      game3Active = true;
+      document.getElementById('game3-clicks').textContent = '0';
+      document.getElementById('game3-timer').textContent = '20.0';
+      document.getElementById('game3-progress').style.width = '0%';
+      document.getElementById('game3-result').classList.add('hidden');
+      document.getElementById('sweat-effects').classList.add('hidden');
+
+      const spamBtn = document.getElementById('spam-btn');
+      
+      spamBtn.onclick = () => {
+        if (!game3Active) return;
+        game3Clicks++;
+        document.getElementById('game3-clicks').textContent = game3Clicks;
+        document.getElementById('game3-progress').style.width = (game3Clicks) + '%';
+        
+        // Show sweat after 30 clicks
+        if (game3Clicks >= 30) {
+          document.getElementById('sweat-effects').classList.remove('hidden');
+        }
+
+        if (game3Clicks >= 100) {
+          game3Active = false;
+          clearAllTimers();
+          showWinScreen(
+            "Congrats. First workout completed since 2009.",
+            startGame4
+          );
+        }
+      };
+
+      const timerInterval = setInterval(() => {
+        if (!game3Active) return;
+        game3Time -= 0.1;
+        document.getElementById('game3-timer').textContent = game3Time.toFixed(1);
+        if (game3Time <= 0) {
+          game3Active = false;
+          clearAllTimers();
+          showFailScreen("Cardio isn't your thing clearly. Restart.");
+        }
+      }, 100);
+      gameTimers.push(timerInterval);
+    }
+
+    // ==================== GAME 4: Ultimate Luck ====================
+    function startGame4() {
+      showScreen('game4');
+      winningBox = Math.floor(Math.random() * 3);
+      document.getElementById('game4-result').classList.add('hidden');
+      
+      // Reset boxes
+      document.querySelectorAll('.mystery-box').forEach(box => {
+        box.disabled = false;
+        box.querySelector('span').textContent = '📦';
+      });
+
+      document.querySelectorAll('.mystery-box').forEach(box => {
+        box.onclick = () => {
+          const selected = parseInt(box.dataset.box);
+          
+          document.querySelectorAll('.mystery-box').forEach(b => b.disabled = true);
+
+          if (selected === winningBox) {
+            box.querySelector('span').textContent = '🎁';
+            box.classList.add('border-green-400', 'border-4', 'shadow-green-400/50');
+            setTimeout(() => showFinalScreen(), 1000);
+          } else {
+            box.querySelector('span').textContent = '💀';
+            // Show jumpscare
+            const jumpscare = document.getElementById('jumpscare');
+            jumpscare.classList.remove('hidden');
+            setTimeout(() => {
+              jumpscare.classList.add('hidden');
+              showFailScreen("Life continues to disappoint. Restart from Game 1.");
+            }, 1000);
+          }
+        };
+      });
+    }
+
+    // ==================== FINAL SCREEN ====================
+    function showFinalScreen() {
+      showScreen('final');
+      createConfetti();
+      
+      document.getElementById('pre-card').classList.remove('hidden');
+      document.getElementById('card-section').classList.add('hidden');
+
+      document.getElementById('reveal-gift-btn').onclick = () => {
+        document.getElementById('pre-card').classList.add('hidden');
+        document.getElementById('card-section').classList.remove('hidden');
+        createConfetti();
+      };
+
+      const card = document.getElementById('birthday-card');
+      card.onclick = () => {
+        card.classList.toggle('flipped');
+      };
+    }
+
+    function createConfetti() {
+      const container = document.getElementById('confetti-container');
+      container.innerHTML = '';
+      const colors = ['#d4af37', '#f4e4bc', '#ff6b6b', '#4ecdc4', '#ffe66d', '#95e1d3'];
+      
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        confetti.style.left = Math.random() * 100 + '%';
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        confetti.style.animationDelay = Math.random() * 3 + 's';
+        confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+        container.appendChild(confetti);
+      }
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    document.getElementById('start-btn').onclick = startGame1;
+    document.getElementById('restart-btn').onclick = restartGame;
+
+    // Initialize
+    updateUIWithConfig();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cee781871218e6d',t:'MTc3MTI1OTg0Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
